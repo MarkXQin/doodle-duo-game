@@ -134,6 +134,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 @media(max-width:375px){#topics{grid-template-columns:repeat(2,1fr)}.quick .link{font-size:.86rem;padding:5px}}
 
 
+.visualOpt{display:flex;align-items:center;gap:8px;margin-top:13px;font-weight:750;font-size:.9rem;cursor:pointer}.visualOpt input{width:18px;height:18px;flex-shrink:0;accent-color:#297464;box-shadow:none;margin:0}
 </style>
 <body class="home">
 <header><div id="brand"></div><div class="row"><button class="round" id="sound" aria-label="Mute sound"></button><button id="help"></button></div></header>
@@ -152,7 +153,7 @@ function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(
 function popup(title,body){modal.innerHTML='<div class="stack"><div class="bar"><h2>'+title+'</h2><button class="round" id="dismiss" aria-label="Close">'+icon('close')+'</button></div>'+body+'</div>';$('dismiss').onclick=()=>modal.close();if(!modal.open)modal.showModal()}
 $('sound').innerHTML=icon('sound');$('sound').onclick=()=>{muted=!muted;$('sound').innerHTML=icon(muted?'mute':'sound');$('sound').ariaLabel=muted?'Enable sound':'Mute sound';beep()};
 $('help').innerHTML=icon('help')+'How to play';
-$('help').onclick=()=>popup('How to play','<p><b>1. Get together</b><br>Invite friends or add up to three bots in the lobby. Keep the host tab open. Only people draw. Bots make simulated guesses based on the topic, strokes, time and answer.</p><p><b>2. Choose a topic</b><br>Mix categories or add custom words. On your turn, pick a word or roll the dice. Draw without writing letters or characters.</p><p><b>3. Guess the drawing</b><br>Type in English or Chinese. The first correct guess earns 100 points plus the seconds left. The artist earns 60. Each person draws once per round, regardless of how many bots join. Shown prompts stay retired until you reset the host’s word history.</p><p class="small">Play with people you trust. Encrypted game messages travel through public relays. Use a nickname and avoid sharing sensitive information.</p>');
+$('help').onclick=()=>popup('How to play','<p><b>1. Get together</b><br>Invite friends or add up to three bots in the lobby. Keep the host tab open. Only people draw. Bots only see the drawing. They compare it with their sketch library and can miss a word or stay silent.</p><p><b>2. Choose a topic</b><br>Mix categories or add custom words. On your turn, pick a word or roll the dice. Draw without writing letters or characters.</p><p><b>3. Guess the drawing</b><br>Type in English or Chinese. The first correct guess earns 100 points plus the seconds left. The artist earns 60. Each person draws once per round, regardless of how many bots join. Shown prompts stay retired until you reset the host’s word history.</p><p class="small">Play with people you trust. Encrypted game messages travel through public relays. Use a nickname and avoid sharing sensitive information.</p>');
 // Hand-lettered title and original animal stickers.
 const logoPaths=[
 [19,21,-7,'#ffdb48','M14 7v69C94 79 89 2 14 7Z'],
@@ -310,6 +311,56 @@ const B=(x,y,w,h)=>'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z';
 const bars=(n,x,y,dx,dy,w,h)=>Array.from({length:n},(_,i)=>'M'+(x+i*dx)+' '+(y+i*dy)+'l'+w+' '+h).join('');
 const eyes=O(36,47,2)+O(64,47,2),ball=O(50,50,41),roof='M4 43L50 9L96 43ZM15 43V90H85V43',facade=roof+B(42,63,16,27);
 const sketches={
+Tree:'M41 93L43 65C3 68 3 31 24 32C17 5 54 3 59 17C93 2 93 46 84 45C104 71 67 76 57 65L60 93ZM50 60V33M50 52L29 42M50 47L70 32',
+Star:'M50 4L61 37L97 37L68 58L79 93L50 72L21 93L32 58L3 37L39 37Z',
+Cloud:'M23 72C-4 72 -2 39 19 40C15 26 34 19 42 27C55 2 86 21 80 39C104 35 105 72 81 72Z',
+Rain:'M22 51C-2 51 1 22 27 29C30 0 69 2 74 25C100 21 102 52 83 52Z'+bars(5,20,62,15,0,-6,16)+bars(4,27,79,15,0,-4,12),
+Lightning:'M55 6L17 55H47L34 95L86 37H56L78 6Z',
+Snowman:O(50,68,26)+O(50,25,17)+O(44,22,2)+O(56,22,2)+'M28 55L7 34M72 55L91 34M50 53v2M50 65v2M50 78v2',
+Snowflake:'M50 4V96M11 27L89 73M11 73L89 27M39 11L50 22L61 11M39 89L50 78L61 89M12 39L26 36L24 21M88 39L74 36L76 21M12 61L26 64L24 79M88 61L74 64L76 79',
+Mushroom:'M6 54C6 -8 94 -8 94 54ZM37 54L30 88Q50 95 70 88L63 54'+O(30,33,7)+O(53,24,6)+O(70,40,5),
+Cactus:'M42 92V62Q11 65 11 44V28Q18 13 25 28V40Q25 48 42 47V15Q51 0 60 15V54Q75 55 75 41V30Q84 14 90 30V45Q90 69 60 69V92Z',
+Apple:'M50 30C7 0 0 76 33 91L50 87L67 91C100 76 93 0 50 30ZM50 30Q52 12 37 5M51 22Q58 2 76 7Q71 21 51 22',
+Banana:'M12 71Q67 84 72 12L78 5L87 12Q101 68 52 89Q23 98 12 71Z M12 71L6 69M76 24Q66 82 22 78',
+Cherry:O(27,70,18)+O(73,70,18)+'M27 52Q48 38 48 9Q54 42 73 52M48 12Q76 4 82 33Q58 33 48 12',
+Donut:ball+O(50,50,16)+'M28 26l7 5M67 33l6 -6M20 53l6 3M42 73l6 3M62 72l5 -7',
+Hamburger:'M9 40C9 0 91 0 91 40ZM9 48H91Q98 55 91 62H9Q2 55 9 48ZM9 69H91Q89 84 77 84H23Q11 84 9 69M32 24l3 1M56 20l3 1M70 30l3 1',
+Cake:B(12,47,76,39)+'M12 63Q23 73 31 63T50 63T69 63T88 63M10 90H90'+[29,50,71].map(x=>B(x-3,26,6,21)+O(x,19,3,5)).join(''),
+Carrot:'M10 93L45 25Q74 21 76 55ZM52 25L56 6L67 23L87 9L78 29L96 39L75 45M40 40L53 51M27 63L37 69',
+Egg:'M50 5C22 5 -5 94 50 94C105 94 78 5 50 5Z'+O(50,59,18),
+Balloon:O(50,33,29,30)+'M50 63L44 69H56ZM50 69Q64 75 52 83T50 98',
+Crown:'M16 78L4 24L32 48L50 10L68 48L96 24L84 78ZM15 68H85'+O(50,49,5),
+Scissors:O(27,77,14)+O(73,77,14)+'M37 67L84 6L46 54M63 67L16 6L54 54'+O(50,50,3),
+Pencil:'M5 95L16 68L76 8L92 24L32 84ZM16 68L32 84M13 81L19 87M66 18L82 34M23 76L74 26',
+'Light bulb':'M37 71C37 58 19 56 19 35C19 -3 81 -3 81 35C81 56 63 58 63 71Z M38 78H62M42 85H58M47 91H53M45 69L38 39L50 49L62 39L55 69',
+Ladder:'M25 5V95M75 5V95'+bars(7,25,14,0,12,50,0),
+Envelope:B(5,21,90,58)+'M5 21L50 57L95 21M5 79L38 47M95 79L62 47',
+'Alarm clock':O(50,54,34)+'M50 34V54L70 61M12 26Q6 3 34 11ZM66 11Q94 3 88 26ZM30 82L21 95M70 82L79 95',
+Watch:O(50,50,25)+'M35 30V5H65V30M35 70V95H65V70M50 32V50L62 58',
+Phone:B(26,7,48,86)+B(30,17,40,61)+O(50,85,3),
+Headphones:'M10 60Q5 9 50 9Q95 9 90 60'+B(10,49,19,36)+B(71,49,19,36),
+Microphone:O(50,24,18)+'M35 32L42 84H58L65 32M42 84Q40 100 18 90M34 23H66M38 14H62M43 9V36M55 8V37'+B(47,51,6,11),
+Smiling:ball+eyes+'M27 59Q50 91 73 59',
+Snail:O(40,48,28)+'M67 58Q84 17 92 38Q94 81 57 81H4L19 68M82 30L78 17M90 31L96 21M55 64C20 86 6 26 42 31C69 33 53 66 36 55Q27 40 44 44',
+Spider:O(50,52,18)+O(44,48,2)+O(56,48,2)+'M37 39L20 20L5 36M31 48L14 37L4 51M31 56L15 57L6 75M38 66L26 78L26 89M63 39L80 20L95 36M69 48L86 37L96 51M69 56L85 57L94 75M62 66L74 78L74 89',
+Penguin:O(50,50,31,43)+O(50,62,22,27)+O(40,24,2)+O(60,24,2)+'M42 32H58L50 38ZM20 37L4 65L19 60M80 37L96 65L81 60',
+Bear:O(50,55,37,35)+'M16 41C-5 15 24 0 35 23M84 41C105 15 76 0 65 23'+eyes+O(50,65,15,10)+O(50,60,4),
+'Hot air balloon':'M38 68C-32 -15 132 -15 62 68ZM50 7Q18 26 43 68M50 7Q82 26 57 68M37 69L42 79M63 69L58 79'+B(39,79,22,13),
+Car:'M6 68V48L21 43L35 25H67L81 43L95 50V68H84M65 68H35M15 68H6M21 43H81M51 25V43'+O(25,69,10)+O(75,69,10),
+Bus:B(5,20,90,51)+O(23,75,8)+O(77,75,8)+[10,31,52,73].map(x=>B(x,26,16,19)).join(''),
+Airplane:'M48 7Q53 1 56 8L58 33L96 57V65L57 51L55 77L71 88V95L50 87L29 95V88L45 77L43 51L4 65V57L42 33Z',
+Tent:'M6 83L38 19H73L96 83ZM38 19L67 83M22 83L38 46L52 83',
+Skateboarding:'M6 37Q11 55 25 55H75Q89 55 94 37M6 43Q11 61 25 61H75Q89 61 94 43'+O(27,69,8)+O(73,69,8),
+Pulley:O(50,34,22)+O(50,34,5)+'M28 68V34M72 34V89M51 12V5M30 5H70'+B(13,68,30,20),
+'Solar panel':'M19 13H81L94 64H6ZM50 64V84M28 84H72M50 13V64M34 13L28 64M66 13L72 64M14 30H86M10 47H90',
+'Wind turbine':'M47 43L43 96H57L53 43M50 38L46 2L57 9L54 38L93 55L77 59L51 43L11 63L20 47L46 38Z'+O(50,40,4),
+'Train platform':B(10,16,80,10)+'M19 26V76M81 26V76M3 76H97M3 88H97'+B(34,58,33,17),
+'Traffic light':B(30,4,40,91)+O(50,20,12)+O(50,50,12)+O(50,80,12),
+'Tennis racket':O(60,34,27,30)+'M33 36L31 62L57 64M31 62L6 92M38 64L13 97L6 92'+bars(4,45,13,9,0,0,40)+bars(4,39,18,0,10,41,0),
+'Weight plate':ball+O(50,50,31)+O(50,50,8),
+'Keyboard':B(4,26,92,48)+bars(9,14,26,9,0,0,34)+bars(3,4,37,0,11,92,0)+B(32,64,37,7),
+
+
 Cat:'M15 46L13 13L38 29Q49 25 62 29L87 13L85 46C105 103 -6 103 15 46Z'+eyes+'M46 56h8l-4 4Z M38 62q6 10 12 0q6 10 12 0 M27 58L3 54M27 65L3 70M73 58L97 54M73 65L97 70',
 Rabbit:'M25 51C-6 -3 37 -12 40 43Q50 40 60 43C63 -12 106 -3 75 51C111 110 -11 110 25 51Z'+O(35,62,2)+O(65,62,2)+'M46 69h8l-4 5Z M41 76q9 6 18 0',
 Panda:'M16 34C-8 15 20 0 33 22M67 22C80 0 108 15 84 34'+O(50,55,42,36)+O(30,50,10,12)+O(70,50,10,12)+O(33,50,2)+O(67,50,2)+'M44 62h12l-6 5ZM41 70q9 7 18 0',
@@ -385,7 +436,6 @@ Cymbals:'#3'+O(31,42,26,16)+O(69,68,26,16)+O(31,42,8,5)+O(69,68,8,5)+'#0M24 41V2
 'Open book':'M50 26Q31 13 7 21V77Q30 69 50 82Q70 69 93 77V21Q69 13 50 26V82#7'+bars(5,14,33,0,7,27,3)+bars(5,59,36,0,7,27,-3),
 'Bell tower':'M28 94V28L50 4L72 28V94M24 28H76M21 94H79M26 57H74'+O(50,42,11)+'M50 34V42L55 44'+bars(3,39,65,11,0,0,23),
 'Coffee cup':'M17 38H75V67Q75 83 46 83Q17 83 17 67ZM75 44Q106 51 75 67M10 88H87#10M32 29q-10 -9 0 -20M49 29q10 -9 0 -20M62 29q10 -9 0 -20',
-'German flag':'M12 12V94M12 12H90V63H12M12 29H90M12 46H90'+[0,2,4].map((c,i)=>'#'+c+bars(4,14,15+17*i,0,4,74,0)).join(''),
 Pretzel:'#10M17 78C-14 50 33 2 58 38C98 99 -3 77 44 34C77 4 111 64 76 79C47 95 3 77 17 54C36 19 52 105 85 65',
 'Berlin TV tower':'M41 92L46 54M59 92L54 54'+O(50,40,15)+'M35 40H65M39 50H61M50 25V4#2M46 10H54M46 17H54',
 'Brandenburg Gate':B(9,27,82,12)+bars(6,15,39,14,0,0,44)+'M6 83H94M3 90H97M14 26L50 16L86 26M41 18V8L50 14L59 8V18',
@@ -418,15 +468,13 @@ Barbell:'M2 55H98'+[8,16,76,84].map(x=>B(x,30,8,50)).join('')+'M10 87H90',
 };
 
 // The host owns word history and the bot turn schedule. Only send public counts.
-const wordsByAlias=new Map(),topicOf=new Map();
+const wordsByAlias=new Map();
 const aliases=w=>w.split('/').map(normalize).filter(Boolean);
 for(let [topic,pack] of Object.entries(lists))for(let word of pack.split('|')){
- topicOf.set(word,topic);
  for(let a of aliases(word))wordsByAlias.set(a,word)
 }
 function cleanWord(w){return String(w).slice(0,45).split('/').map(x=>x.trim()).filter(x=>normalize(x)).join('/')}
 const dictionaryWord=w=>aliases(w).map(a=>wordsByAlias.get(a)).find(Boolean);
-const referenceFor=w=>sketches[(dictionaryWord(w)||'').split('/')[0]];
 const storageKey='doodle-duo.seen.v2';
 let seenWords=new Set(),saved=true;
 function loadHistory(){
@@ -440,7 +488,7 @@ function fresh(){
  let excluded=new Set(seenWords),out=[];
  for(let w of pool()){
  w=cleanWord(w);
- if(!w||contains(w,excluded))continue;
+ if(!w||contains(w,excluded)||(state.visualOnly&&bots().length&&!botRecognizes(w)))continue;
  out.push(w);keysFor(w).forEach(a=>excluded.add(a))
  }
  return out
@@ -486,78 +534,191 @@ function resetHistory(){
  popup('Reset word history?','<p>Previously shown words can appear again in games you host in this browser.</p><button class="pink" id="resetConfirm">Reset history</button>');
  $('resetConfirm').onclick=()=>{modal.close();seenWords.clear();saveHistory();sync()}
 }
-// Reference outlines are used privately for shape matching. Only human strokes reach the board.
-const penCache=new Map();
-function linesOf(pathData){
- if(penCache.has(pathData))return penCache.get(pathData);
- let path=document.createElementNS('http://www.w3.org/2000/svg','path'),color=0,lines=[];
- for(let item of pathData.match(/#\d+|M[^M#]+/g)){
- if(item.startsWith('#')){color=Number(item.slice(1));continue}
- path.setAttribute('d',item);let len=path.getTotalLength(),n=Math.ceil(len/1.45),line=[color,10];
- for(let i=0;i<=n;i++){let p=path.getPointAtLength(len*i/n);line.push(Math.round(270+7*p.x),Math.round(50+7*p.y))}
- lines.push(line)
+// A separate worker receives a static catalogue and bitmap masks only.
+// No room data crosses this boundary. Matching is deterministic for a given image.
+function visionWorker(){
+ const size=36,area=size*size;
+ let templates=[];
+ function signature({width,height,mask}){
+  let x0=width,y0=height,x1=0,y1=0,count=0;
+  for(let i=0;i<mask.length;i++)if(mask[i]){
+   const x=i%width,y=Math.floor(i/width);
+   x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);count++
+  }
+  const w=x1-x0+1,h=y1-y0+1,extent=Math.max(w,h);
+  if(count<35||extent<18||Math.min(w,h)<6||count>w*h*.7)return null;
+  const sx=29/Math.sqrt(w*extent),sy=29/Math.sqrt(h*extent);
+  const grid=new Uint8Array(area);
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(mask[y*width+x]){
+   const u=17.5+(x-(x0+x1)/2)*sx,v=17.5+(y-(y0+y1)/2)*sy;
+   const dx=Math.max(0,(sx-1)/2),dy=Math.max(0,(sy-1)/2);
+   for(let b=Math.round(v-dy);b<=Math.round(v+dy);b++)
+    for(let a=Math.round(u-dx);a<=Math.round(u+dx);a++)grid[b*size+a]=1
+  }
+  // Thin thick marks before comparing them with fine pen lines.
+  const offsets=[-size,1-size,1,1+size,size,size-1,-1,-size-1];
+  for(let pass=0;pass<10;pass++){
+   let changed=false;
+   for(let phase=0;phase<2;phase++){
+    let drop=[];
+    for(let i=size+1;i<area-size-1;i++)if(grid[i]){
+     let n=0,t=0,prev=grid[i-size-1];
+     for(let d of offsets){let v=grid[i+d];n+=v;if(!prev&&v)t++;prev=v}
+     if(n<2||n>6||t!==1)continue;
+     const N=grid[i-size],S=grid[i+size],E=grid[i+1],W=grid[i-1];
+     if(phase?(N&&W&&(S||E)):(S&&E&&(N||W)))continue;
+     drop.push(i)
+    }
+    if(drop.length)changed=true;
+    for(let i of drop)grid[i]=0
+   }
+   if(!changed)break
+  }
+  const pixels=[],dist=new Float32Array(area).fill(8);
+  let mx=0,my=0;
+  for(let i=0;i<area;i++)if(grid[i]){
+   pixels.push(i);dist[i]=0;mx+=i%size;my+=Math.floor(i/size)
+  }
+  let n=pixels.length;
+  if(n<42||n>390)return null;
+  // Reject straight or nearly straight strokes in any orientation.
+  let xx=0,xy=0,yy=0;
+  for(let i of pixels){let x=i%size-mx/n,y=Math.floor(i/size)-my/n;xx+=x*x;xy+=x*y;yy+=y*y}
+  if(xx*yy-xy*xy<.025*(xx+yy)**2)return null;
+  for(let i=size+1;i<area-size-1;i++)
+   dist[i]=Math.min(dist[i],1+dist[i-1],1+dist[i-size],1.414+dist[i-size-1],1.414+dist[i-size+1]);
+  for(let i=area-size-2;i>size;i--)
+   dist[i]=Math.min(dist[i],1+dist[i+1],1+dist[i+size],1.414+dist[i+size-1],1.414+dist[i+size+1]);
+  return {pixels,dist,ratio:w/h}
  }
- penCache.set(pathData,lines);return lines
+ function coverage(a,b,mirror){
+  let sum=0;
+  for(let i of a.pixels){
+   const d=b.dist[mirror?i+size-1-2*(i%size):i];
+   sum+=1/(1+.27*d*d)
+  }
+  return sum/a.pixels.length
+ }
+ function score(a,b){
+  const penalty=.115*Math.abs(Math.log(a.ratio/b.ratio))+.19*Math.abs(Math.log(a.pixels.length/b.pixels.length));
+  if(penalty>.34)return 0;
+  let best=0;
+  for(let flip of [false,true]){
+   let u=coverage(a,b,flip),v=coverage(b,a,flip);
+   best=Math.max(best,.35*(u+v)+.30*Math.min(u,v)-penalty)
+  }
+  return best
+ }
+ self.onmessage=({data})=>{
+  if(data.catalogue){
+   templates=data.catalogue.map(([label,image])=>[label,signature(image)]).filter(pair=>pair[1]);return
+  }
+  const query=signature(data.image);
+  const ranked=query?templates.map(([label,t])=>[label,score(query,t)]).sort((a,b)=>b[1]-a[1]):[];
+  let best=ranked[0]?.[1]||0;
+  const matches=[...new Set(ranked.slice(0,3).filter(([label,s])=>{
+   if(s<.725||s<best-.045)return false;
+   // A plain circle is not a face.
+   if(label==='Smiling'&&!query.pixels.some(i=>Math.hypot(i%size-17.5,Math.floor(i/size)-17.5)<9))return false;
+   return true
+  }).map(([label])=>label))];
+  self.postMessage({id:data.id,matches})
+ }
+}
+const referenceLabels=new Set(Object.keys(sketches).map(normalize));
+function botRecognizes(w){
+ const title=dictionaryWord(w)?.split('/')[0];
+ return title&&referenceLabels.has(normalize(title))
+}
+function bitmap(ctx){
+ const {width,height}=ctx.canvas;
+ const pixels=ctx.getImageData(0,0,width,height).data,mask=new Uint8Array(width*height);
+ for(let i=0;i<mask.length;i++){
+  const k=4*i;
+  mask[i]=pixels[k+3]>25&&Math.min(pixels[k],pixels[k+1],pixels[k+2])<223?1:0
+ }
+ return {width,height,mask}
+}
+function referenceImages(){
+ const cv=document.createElement('canvas');cv.width=cv.height=160;
+ let ctx=cv.getContext('2d',{willReadFrequently:true});
+ ctx.scale(1.6,1.6);ctx.lineJoin=ctx.lineCap='round';ctx.lineWidth=1.85;
+ const variants=[
+  ['Robot',B(15,22,70,55)+'M50 22V6M32 41l2 1M68 41l2 1M33 61H67M15 37H6V59H15M85 37H94V59H85'],
+  ['Fish','M25 50Q64 12 95 50Q64 88 25 50L5 32V68ZM76 46l1 2'],
+  ['Fish','M5 20L35 50L5 80ZM35 50Q65 7 95 50Q65 93 35 50M66 31Q52 51 66 69'+O(78,44,2)],
+  ['Dumbbell',B(8,22,17,56)+B(25,46,50,8)+B(75,22,17,56)],
+  ['Cat','M14 28L14 9L36 24Q50 19 64 24L86 9V40C108 105 -8 105 14 40Z'+eyes+'M39 64Q50 76 61 64M14 40V28'],
+  ['Mountain','M7 82L50 9L93 82ZM30 44L41 38L52 47L61 34L71 45'],
+  ['Sun',O(50,50,30)+'M50 6V16M50 84V94M5 50H16M84 50H95M18 18L26 26M82 18L74 26M18 82L26 74M82 82L74 74']
+ ];
+ return Object.entries(sketches).concat(variants).map(([name,path])=>{
+  ctx.clearRect(0,0,100,100);
+  ctx.stroke(new Path2D(path.replace(/#\d+/g,' ')));
+  return [name,bitmap(ctx)]
+ })
+}
+let vision=null,frameContext=null,visionID=0,visionFailed=false;
+function startVision(){
+ if(vision||visionFailed)return;
+ function fail(){
+  visionFailed=true;vision?.terminate();vision=null;
+  toast('Drawing recognition unavailable. Bots will sit out.')
+ }
+ try{
+  let source='('+visionWorker.toString()+')()';
+  let url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  vision=new Worker(url);URL.revokeObjectURL(url);
+  vision.onerror=fail;
+  vision.onmessage=({data})=>{
+   const run=botRun;
+   if(!run||data.id!==run.request||!state||!host||state.phase!=='draw')return;
+   run.pending=false;
+   if(boardRev!==run.scanned)return;
+   run.matches=data.matches
+  };
+  vision.postMessage({catalogue:referenceImages()});
+  const cv=document.createElement('canvas');cv.width=372;cv.height=240;
+  frameContext=cv.getContext('2d',{willReadFrequently:true})
+ }catch{fail()}
 }
 function startBots(){
  botRun=null;
  const guessers=bots();
  if(solo||!guessers.length)return;
- const category=topicOf.get(dictionaryWord(secret));
- const excluded=new Set(keysFor(secret));
- const wrong=(category?lists[category].split('|'):pool()).map(cleanWord).filter(w=>w&&!contains(w,excluded));
- const factor=[1.35,1,.7][state.pace??1];
- const delay=Math.min(state.secs*800,(humans().length>1?27000:14500)*factor+rand(1900));
- botRun={guessers,wrong,firstInk:0,asked:new Set(),last:-1,next:3900*factor,delay,factor,ink:0}
-}
-// Guesses are simulated using drawing progress, elapsed time, topic and shape.
-function shape(lines){
- let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity,dist=0;
- for(let l of lines){if(l[0]<0)continue;
- for(let i=2;i<l.length;i+=2){
- let x=l[i],y=l[i+1];minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
- if(i>2)dist+=Math.hypot(x-l[i-2],y-l[i-1])
- }}
- let span=Math.max(1,maxX-minX,maxY-minY),cells=new Set();
- for(let l of lines){if(l[0]<0)continue;
- for(let i=2;i<l.length;i+=2){
- let x=l[i],y=l[i+1],dx=i===2?0:l[i-2]-x,dy=i===2?0:l[i-1]-y;
- let n=Math.max(1,Math.ceil(Math.hypot(dx,dy)*16/span));
- for(let k=0;k<n;k++)cells.add(Math.round(5+9*(x+dx*k/n-(maxX+minX)/2)/span)+11*Math.round(5+9*(y+dy*k/n-(maxY+minY)/2)/span))
- }}
- return {cells,dist}
-}
-function similarity(a,w){
- let path=referenceFor(w);if(!path)return .2;
- let b=shape(linesOf(path)).cells,hit=0;for(let x of a)if(b.has(x))hit++;
- return 2*hit/(a.size+b.size||1)
+ startVision();
+ const pace=[1.45,1,.74][state.pace??1];
+ botRun={guessers,asked:new Set(),scanned:-1,matches:[],request:0,pending:false,
+  firstInk:0,nextScan:0,next:0,pace}
 }
 function botTick(now){
- let r=botRun;if(!r||state.phase!=='draw'||now>=state.end)return;
- if(!r.guessers.length)return;
- if(r.last!==boardRev){
- r.last=boardRev;let s=shape(board);r.ink=s.dist;r.cells=s.cells;
- if(s.dist<110)r.firstInk=0;
- else if(!r.firstInk)r.firstInk=now
+ const r=botRun;
+ if(!r||!vision||state.phase!=='draw'||now>=state.end||r.asked.size>=6)return;
+ if(!board.length){r.matches=[];r.firstInk=0;return}
+ if(!r.firstInk){r.firstInk=now;r.next=now+3700*r.pace}
+ if(boardRev!==r.scanned){
+  if(r.pending||now<r.nextScan||now-r.firstInk<1000)return;
+  const canvas=$('canvas');if(!canvas)return;
+  frameContext.drawImage(canvas,0,0,372,240);
+  const image=bitmap(frameContext);
+  r.matches=[];r.pending=true;r.scanned=boardRev;r.nextScan=now+750;r.request=++visionID;
+  vision.postMessage({id:r.request,image},[image.mask.buffer]);
+  return
  }
- if(!r.firstInk||now-r.firstInk<r.next)return;
- let agent=r.guessers[r.asked.size%r.guessers.length];
- let age=now-r.firstInk,match=similarity(r.cells,secret);
- let solveAt=r.delay*(1.12-.43*match)+(r.ink<450?2700:0);
- if(age>=solveAt){
- let word=pick(secret.split('/').slice(0,2));guess(agent.id,word);return
- }
- r.next=Math.min(solveAt,age+(4500+rand(1800))*r.factor);
- if(r.asked.size>=Math.min(5,2+r.guessers.length))return;
- let eligible=r.wrong.filter(w=>!r.asked.has(w)&&!state.messages.some(([,v])=>aliases(w).includes(normalize(v))));
- if(!eligible.length)return;
- let ranked=eligible.map(w=>[similarity(r.cells,w)+Math.random()*.38,w]).sort((a,b)=>b[0]-a[0]);
- let word=ranked[0][1];r.asked.add(word);guess(agent.id,pick(word.split('/').slice(0,2)))
+ if(now<r.next||!r.matches.length||r.pending)return;
+ let label=r.matches.find(name=>!r.asked.has(name)&&!state.messages.some(([,v])=>dictionaryWord(v)===dictionaryWord(name)));
+ r.matches=[];
+ if(!label)return;
+ const agent=r.guessers[r.asked.size%r.guessers.length];
+ r.asked.add(label);r.next=now+4300*r.pace;
+ // Translate only the recognizer's selected label, then submit via normal scoring.
+ const entry=dictionaryWord(label)||label;
+ guess(agent.id,pick(entry.split('/').slice(0,2)))
 }
-
 
 function emit(type,data={}){net?.send({type,id:me.id,...data})}
 function shutdown(){
+vision?.terminate();vision=null;visionFailed=false;botRun=null;frameContext=null;
 epoch++;clearInterval(interval);if(net){let old=net;emit(host?'closed':'left');setTimeout(()=>old.close(),260);net=null}
 state=null;links=0;invite='';if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}home()
 }
@@ -568,7 +729,7 @@ function header(){
 function statusLine(){if(!$('network'))return;$('network').textContent=solo?'Practice':(!links?Date.now()-joinedAt>9000?'Reconnecting…':'Connecting…':!host&&Date.now()-lastSync>9000?'Finding host…':room)}
 async function enter(isHost,code,practice){
 let version=++epoch;lastBeat=0;lastBoard=0;host=isHost;room=code;solo=practice;me={id:makeCode(),name:nickname,av,score:0};master=host?me.id:'';seenAt={};screen='';board=[];boardRev=0;rev=0;joinedAt=Date.now();lastSync=0;secret='';options=[];
-botRun=null;state={pace:1,phase:host?'lobby':'joining',players:host?[me]:[],topics:[],secs:60,rounds:3,customCount:0,turn:0,artist:'',messages:[],end:0};custom='';
+botRun=null;state={pace:1,visualOnly:false,phase:host?'lobby':'joining',players:host?[me]:[],topics:[],secs:60,rounds:3,customCount:0,turn:0,artist:'',messages:[],end:0};custom='';
 if(host)state.counts=planInfo();header();render();interval=setInterval(tick,250);
 if(!solo)try{
 let socket=await transport(code,receive,n=>{if(epoch!==version)return;links=n;statusLine();if(n){if(host)sync();else hello()}updateLobby()});if(epoch!==version)socket.close();else net=socket
@@ -669,6 +830,7 @@ function choose(word){
  if(mine())toast(reason);else emit('invalid',{to:state.artist,reason});return
  }
  if(own){
+ if(state.visualOnly&&bots().length&&!botRecognizes(word)){let reason='Pick a word in the bots’ sketch library or go back to the choices.';if(mine())toast(reason);else emit('invalid',{to:state.artist,reason});return}
  let unavailable=new Set(keysFor(word)),future=roster.slice(turnIndex+1).filter(id=>player(id)&&!player(id).bot).length;
  if(!solo&&fresh().filter(w=>!contains(w,unavailable)).length<future){
  let reason='Reserved for a later turn. Choose another word.';if(mine())toast(reason);else emit('invalid',{to:state.artist,reason});return
@@ -706,11 +868,12 @@ function render(){
  }
 }
 function setup(){
- let botBox='<div class="stack botbox sep"><div class="bar"><h3>Bot guessers</h3><div class="row"><button class="round" id="fewer" aria-label="Remove bot">−</button><span id="amount">0</span><button class="round mint" id="more" aria-label="Add bot">+</button></div></div><div id="speedBox"><label class="small">Bot speed</label><div id="speed" class="choices"></div></div><p class="small" id="botNote"></p></div>';
+ let botBox='<div class="stack botbox sep"><div class="bar"><h3>Bot guessers</h3><div class="row"><button class="round" id="fewer" aria-label="Remove bot">−</button><span id="amount">0</span><button class="round mint" id="more" aria-label="Add bot">+</button></div></div><div id="speedBox"><label class="small">Bot speed</label><div id="speed" class="choices"></div><label class="visualOpt"><input id="visualOnly" type="checkbox">Use only words bots recognize</label></div><p class="small" id="botNote"></p></div>';
  app.innerHTML='<div class="shell">'+(solo?'':'<section class="sheet invite"><div><div class="small">Room code</div><div class="roomcode">'+room.slice(0,5)+' '+room.slice(5)+'</div></div><div class="row"><button id="copy">'+icon('copy')+'Copy code</button>'+(location.protocol==='https:'?'<button class="mint" id="share">'+icon('join')+'Invite</button>':'')+'</div></section>')+'<div class="'+(solo?'soloSetup':'cols')+'">'+(solo?'':'<section class="sheet stack roster"><h2 id="count">Players</h2><div class="players" id="players"></div>'+botBox+'<p class="small" id="connectionNote"></p></section>')+'<section class="sheet settings stack"><div class="bar"><h2>'+(solo?'Practice solo':'Choose topics')+'</h2><span class="fresh" id="remaining"></span></div><div><div class="choices" id="topics"></div><textarea id="custom" rows="3" placeholder="Separate words with commas, e.g. violin/小提琴, ski trip, 火锅" maxlength="2500" hidden></textarea></div>'+(solo?'':'<div class="timing"><div><label>Time to draw</label><div id="seconds" class="choices"></div></div><div><label>Rounds</label><div id="rounds" class="choices"></div></div></div>')+'<div class="bar"><span class="small" id="wordNote"></span>'+(host?'<button class="link" id="resetWords">Reset history</button>':'')+'</div>'+(host?'<button class="big yellow" id="start">'+(solo?'Let’s draw':'Start game')+'</button>':'<p>Waiting for the host to start…</p>')+'</section></div></div>';
  if(!solo){
  $('copy').onclick=()=>copy(room);
  if($('share'))$('share').onclick=()=>copy(location.href.split('#')[0]+'#'+room);
+ $('visualOnly').disabled=!host;$('visualOnly').onchange=e=>{if(host){state.visualOnly=e.target.checked;sync()}};
  $('more').onclick=()=>changeBots(1);$('fewer').onclick=()=>changeBots(-1)
  }
  if(host){$('resetWords').onclick=resetHistory;$('start').onclick=start;$('custom').value=custom;$('custom').oninput=()=>{custom=$('custom').value;state.customCount=custom.split(/[,，;；\n]/).filter(v=>normalize(v)).length;sync()}}
@@ -739,8 +902,8 @@ function updateLobby(){
  $('count').textContent='Players ('+state.players.length+'/8)';
  $('connectionNote').textContent=!links?'Connecting to game relays…':host?'Share the code with friends and keep this tab open.':'You’re in! The host chooses the settings.';
  $('amount').textContent=n;$('more').disabled=!host||n>=3||state.players.length>=8;$('fewer').disabled=!host||n===0;
- $('speedBox').hidden=!n;
- $('botNote').textContent=!n?'Add up to 3 bots to guess your drawings.':'Bots only guess. '+(humans().length>1?'Each person draws once per round.':'You draw every round. Invite friends to take turns.');
+ $('speedBox').hidden=!n;$('visualOnly').checked=!!state.visualOnly;
+ $('botNote').textContent=!n?'Add up to 3 bots to guess your drawings.':'Bots see only the canvas. They can miss a word or stay silent. Their library covers '+referenceLabels.size+' prompts.';
  chooser('speed',[0,1,2],v=>state.pace===v,v=>state.pace=v,v=>['Chill','Normal','Fast'][v]);
  chooser('seconds',[45,60,90,120],v=>state.secs===v,v=>state.secs=v,v=>v+'s');
  chooser('rounds',[1,2,3,5],v=>state.rounds===v,v=>state.rounds=v)
