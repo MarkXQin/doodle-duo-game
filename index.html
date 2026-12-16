@@ -152,7 +152,7 @@ function toast(t){$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(
 function popup(title,body){modal.innerHTML='<div class="stack"><div class="bar"><h2>'+title+'</h2><button class="round" id="dismiss" aria-label="Close">'+icon('close')+'</button></div>'+body+'</div>';$('dismiss').onclick=()=>modal.close();if(!modal.open)modal.showModal()}
 $('sound').innerHTML=icon('sound');$('sound').onclick=()=>{muted=!muted;$('sound').innerHTML=icon(muted?'mute':'sound');$('sound').ariaLabel=muted?'Enable sound':'Mute sound';beep()};
 $('help').innerHTML=icon('help')+'How to play';
-$('help').onclick=()=>popup('How to play','<p><b>1. Get together</b><br>Invite friends or add up to three bots in the lobby. Keep the host tab open. Bots draw from a sketch library. Their guesses are simulated using the topic, strokes, time and answer.</p><p><b>2. Choose a topic</b><br>Mix categories or add custom words. On your turn, pick a word or roll the dice. Draw without writing letters or characters.</p><p><b>3. Guess the drawing</b><br>Type in English or Chinese. The first correct guess earns 100 points plus the seconds left. The artist earns 60. Bots guess only when their sketches run out. Shown prompts stay retired until you reset the host’s word history.</p><p class="small">Play with people you trust. Encrypted game messages travel through public relays. Use a nickname and avoid sharing sensitive information.</p>');
+$('help').onclick=()=>popup('How to play','<p><b>1. Get together</b><br>Invite friends or add up to three bots in the lobby. Keep the host tab open. Only people draw. Bots make simulated guesses based on the topic, strokes, time and answer.</p><p><b>2. Choose a topic</b><br>Mix categories or add custom words. On your turn, pick a word or roll the dice. Draw without writing letters or characters.</p><p><b>3. Guess the drawing</b><br>Type in English or Chinese. The first correct guess earns 100 points plus the seconds left. The artist earns 60. Each person draws once per round, regardless of how many bots join. Shown prompts stay retired until you reset the host’s word history.</p><p class="small">Play with people you trust. Encrypted game messages travel through public relays. Use a nickname and avoid sharing sensitive information.</p>');
 // Hand-lettered title and original animal stickers.
 const logoPaths=[
 [19,21,-7,'#ffdb48','M14 7v69C94 79 89 2 14 7Z'],
@@ -229,6 +229,35 @@ Object.assign(lists,{
 'Rail & roads':'Steam train/蒸汽火车/蒸汽机车|Railroad tracks/铁轨/铁路轨道|Traffic cone/路锥/交通锥|Stop sign/停车标志|Tunnel/隧道|High speed train/高铁/动车|Railway station/火车站|Railway crossing/铁路道口|Tram/有轨电车|Train ticket/火车票|Train platform/站台/月台|Roundabout/环岛/环形交叉口|Speed bump/减速带|Crosswalk/斑马线/人行横道|Electric car/电动汽车/电动车|Steering wheel/方向盘|Gas station/加油站|Tire/轮胎/tyre|Parking lot/停车场|Seat belt/安全带|Tow truck/拖车|Traffic jam/堵车/交通堵塞|Bus stop/公交车站/公交站|Bike lane/自行车道|Speedometer/速度表/车速表',
 'Gym & fitness':'Dumbbell/哑铃|Barbell/杠铃|Kettlebell/壶铃|Treadmill/跑步机|Stopwatch/秒表|Bench press/卧推|Squat/深蹲|Push up/俯卧撑/pushup|Pull up/引体向上|Plank/平板支撑|Sit up/仰卧起坐|Exercise bike/动感单车|Yoga mat/瑜伽垫|Punching bag/沙袋/拳击沙袋|Protein shake/蛋白奶昔|Stretching/拉伸|Resistance band/弹力带|Abs/腹肌|Deadlift/硬拉|Jumping jacks/开合跳'
 });
+// Extra bilingual prompts share the original alias and history rules.
+const moreWords={
+ "Animals": "Fox/狐狸|Raccoon/浣熊|Squirrel/松鼠|Rhino/犀牛/rhinoceros|Hippo/河马/hippopotamus|Camel/骆驼|Llama/美洲驼|Tiger/老虎|Lion/狮子|Horse/马|Cow/奶牛/牛|Sheep/绵羊/羊|Goat/山羊|Rooster/公鸡|Pig/猪|Wolf/狼|Gorilla/大猩猩|Sloth/树懒|Red panda/小熊猫|Chameleon/变色龙|Parrot/鹦鹉|Goose/鹅|Swan/天鹅|Woodpecker/啄木鸟|Ladybug/瓢虫/七星瓢虫|Dragonfly/蜻蜓|Ant/蚂蚁|Mosquito/蚊子|Spider/蜘蛛|Caterpillar/毛毛虫|Snake/蛇|Dinosaur/恐龙|Monkey/猴子/猴|Deer/鹿|Donkey/驴|Ostrich/鸵鸟|Pigeon/鸽子|Eagle/鹰/老鹰|Poodle/贵宾犬/贵宾狗|Hamster/仓鼠",
+ "Food": "Waffle/华夫饼|Croquette/可乐饼|Spaghetti/意大利面/意面|Cheesecake/芝士蛋糕|Bagel/贝果|Baguette/法棍/法棍面包|Burrito/墨西哥卷|Kebab/烤肉串|Steak/牛排|Omelette/煎蛋卷/omelet|Salad/沙拉|Bacon/培根|Fried chicken/炸鸡|Pudding/布丁|Cookie/饼干/biscuit|Macaron/马卡龙|Cotton candy/棉花糖/拉丝棉花糖|Popsicle/冰棍/冰棒|Blueberry/蓝莓|Lemon/柠檬|Cherry/樱桃|Apple/苹果|Mango/芒果|Kiwi/猕猴桃/奇异果|Coconut/椰子|Pear/梨|Durian/榴莲|Pumpkin/南瓜|Eggplant/茄子/aubergine|Broccoli/西兰花|Corn/玉米|Onion/洋葱|Garlic/大蒜|Potato/土豆/马铃薯|Tomato/西红柿/番茄|Cucumber/黄瓜|Peanut/花生|Honey/蜂蜜|Butter/黄油|Jar of jam/果酱/jam",
+ "Objects": "Stapler/订书机|Paper clip/回形针/曲别针|Glue stick/固体胶|Tape dispenser/胶带座|Trash can/垃圾桶/bin|Light switch/灯开关|Curtain/窗帘|Pillow/枕头|Blanket/毯子|Hair dryer/吹风机/电吹风|Electric kettle/电水壶|Microwave/微波炉|Refrigerator/冰箱/fridge|Oven/烤箱|Toaster/烤面包机|Washing machine/洗衣机|Clothes hanger/衣架/hanger|Toilet paper/卫生纸/厕纸|Soap/肥皂/香皂|Rubber duck/小黄鸭/橡皮鸭|Comb/梳子|Doorbell/门铃|Padlock/挂锁/锁|Wallet/钱包|Ladder/梯子|Mailbox/邮箱/信箱|Shopping cart/购物车|Coin/硬币|Chessboard/棋盘|Paintbrush/画笔|Envelope/信封|Sunglasses/太阳镜/墨镜|Lampshade/灯罩|Safety pin/安全别针/别针|Hair tie/发圈/头绳|Zipper/拉链|Nail clippers/指甲刀/指甲剪|Pencil sharpener/卷笔刀/削笔刀|Rubber band/橡皮筋|Teapot/茶壶",
+ "Sports": "Marathon/马拉松|Triathlon/铁人三项|Fencing/击剑|Gymnastics/体操|Rhythmic gymnastics/艺术体操|Wrestling/摔跤|Judo/柔道|Karate/空手道|Taekwondo/跆拳道|Ballet/芭蕾/芭蕾舞|Horse racing/赛马|Polo/马球|Water polo/水球|Rugby/橄榄球/英式橄榄球|Cricket/板球|Lacrosse/长曲棍球|Squash/壁球|Billiards/台球/pool|Darts/飞镖|Frisbee/飞盘|Roller skating/轮滑/滑旱冰|Bungee jumping/蹦极|Skydiving/跳伞|High jump/跳高|Long jump/跳远|Pole vault/撑杆跳高/撑竿跳高|Hurdles/跨栏|Relay race/接力赛/接力跑|Tug of war/拔河|Trampoline/蹦床",
+ "Places": "Amusement park/游乐园|Ferris wheel/摩天轮|Roller coaster/过山车|Circus/马戏团|Water park/水上乐园|Bakery/面包店|Barber shop/理发店/barbershop|Post office/邮局|Police station/警察局|Fire station/消防站|Fountain/喷泉|Cathedral/大教堂|Temple/寺庙/寺|Pagoda/佛塔/宝塔|Skyscraper/摩天大楼|Windmill/风车|Igloo/冰屋|Treehouse/树屋|Cabin/木屋/小木屋|Hotel/酒店/宾馆|Swimming pool/游泳池/泳池|Flea market/跳蚤市场|Opera house/歌剧院|Arch/拱门|Taj Mahal/泰姬陵|Statue of Liberty/自由女神像|Golden Gate Bridge/金门大桥|Big Ben/大本钟|Leaning Tower of Pisa/比萨斜塔|Sydney Opera House/悉尼歌剧院",
+ "Nature": "Forest/森林|River/河流/河|Lake/湖/湖泊|Valley/山谷|Glacier/冰川|Iceberg/冰山|Oasis/绿洲|Sand dune/沙丘|Swamp/沼泽|Canyon/峡谷|Hail/冰雹|Fog/雾/大雾|Dew/露水|Wind/风|Hurricane/飓风|Earthquake/地震|Geyser/间歇泉|Hot spring/温泉|Palm tree/椰子树/棕榈树|Bamboo/竹子|Tulip/郁金香|Daisy/雏菊|Lotus/莲花/荷花|Dandelion/蒲公英|Cherry blossom/樱花|Pinecone/松果|Acorn/橡子/橡果|Maple leaf/枫叶|Spider web/蜘蛛网|Bird nest/鸟巢/鸟窝",
+ "Music": "Ukulele/尤克里里|Banjo/班卓琴|Harmonica/口琴|Tambourine/铃鼓|Xylophone/木琴|Maracas/沙锤|Recorder/竖笛|Bagpipes/风笛|Electric guitar/电吉他|Bass guitar/贝斯/电贝斯|Drumsticks/鼓棒/鼓槌|Music box/八音盒/音乐盒|Cassette tape/磁带/cassette|Vinyl record/黑胶唱片/黑胶|CD/光盘|Radio/收音机|Jukebox/点唱机|Disco ball/迪斯科球/镜面球|Sound mixer/调音台|Recording studio/录音棚|Guitar pick/拨片|Guitar amp/吉他音箱|Rock band/摇滚乐队|Choir/合唱团|Street musician/街头艺人/busker",
+ "Travel": "Ferry/渡轮/渡船|Canoe/独木舟|Double decker bus/双层巴士|Van/面包车|Motorhome/房车/rv|Blimp/飞艇/airship|Hang glider/滑翔翼|Airport runway/跑道/机场跑道|Boarding pass/登机牌|Baggage claim/行李转盘/行李提取处|Luggage tag/行李牌|Travel pillow/U型枕/旅行枕|Postcard/明信片|Souvenir/纪念品|Tour guide/导游|Tourist/游客|Travel adapter/转换插头/旅行转换器|Flip flops/人字拖|Beach umbrella/沙滩伞/遮阳伞|Sandcastle/沙堡/沙雕|Camping trailer/露营拖车|Paraglider/滑翔伞|Rickshaw/人力车/黄包车|Hot spring hotel/温泉旅馆|Airport tower/机场塔台/塔台",
+ "Actions": "Whistling/吹口哨|Winking/眨眼|Smiling/微笑|Snoring/打呼噜/打鼾|Coughing/咳嗽|Pillow fight/枕头大战|Blowing out candles/吹蜡烛|Opening a gift/拆礼物|Tying shoelaces/系鞋带|Peeling a banana/剥香蕉|Chopping onions/切洋葱|Rolling dough/擀面|Washing dishes/洗碗|Washing hands/洗手|Washing a car/洗车|Taking a bath/泡澡|Combing hair/梳头|Making the bed/铺床/整理床铺|Folding clothes/叠衣服|Ironing/熨衣服|Watering plants/浇花|Planting a tree/种树|Building a snowman/堆雪人|Flying a kite/放风筝|Blowing bubbles/吹泡泡|Juggling/杂耍/抛接球|Doing a handstand/倒立/handstand|Hailing a taxi/打车|Taking a photo/拍照|Walking in the rain/雨中散步",
+ "Robotics": "Robot wheel/机器人车轮|Omni wheel/全向轮|Mecanum wheel/麦克纳姆轮/麦轮|Robot chassis/机器人底盘/底盘|Tank tracks/履带|Lidar/激光雷达|Radar/雷达|Depth camera/深度相机|Stereo camera/双目相机|Encoder/编码器|Gyroscope/陀螺仪|Limit switch/限位开关|Breadboard/面包板|Jumper wire/杜邦线/跳线|Toothed belt/同步带/timing belt|Lead screw/丝杠/丝杆|Linear rail/直线导轨|Pneumatic cylinder/气缸|Suction cup/吸盘|Delivery robot/配送机器人/送餐机器人|Line following robot/循迹机器人|Robot fish/机器鱼|Robot spider/蜘蛛机器人|Robotic lawn mower/割草机器人|Warehouse robot/仓储机器人|Charging cable/充电线|Emergency stop button/急停按钮/急停开关|Robot controller/机器人控制器|Robotic elbow/机械肘关节|Motor driver/电机驱动器",
+ "Engineering": "Vise/台钳/虎钳|Washer/垫圈/垫片|Hex key/内六角扳手/allen key|Tape measure/卷尺|Spirit level/水平仪/水平尺|Drill press/台钻|Milling machine/铣床|Laser cutter/激光切割机|Filament spool/耗材卷/线盘|Nozzle/喷嘴|Extruder/挤出机|Bike chain/自行车链条/链条|Sprocket/链轮|Flywheel/飞轮|Crankshaft/曲轴|Connecting rod/连杆|Camshaft/凸轮轴|Threaded rod/螺纹杆|O-ring/密封圈/O型圈|Waterproof housing/防水舱/密封舱|Flange/法兰/法兰盘|Truss/桁架|Cantilever/悬臂梁|I-beam/工字梁/工字钢|Cross section/剖面图/截面图|Exploded view/爆炸图|Hydraulic jack/千斤顶/液压千斤顶|Heat exchanger/换热器/热交换器|Water pump/水泵|Pressure gauge/压力表",
+ "Ocean life": "Whale shark/鲸鲨|Hammerhead shark/双髻鲨/锤头鲨|Blue whale/蓝鲸|Narwhal/独角鲸|Manatee/海牛|Walrus/海象|Sea anemone/海葵|Sea sponge/海绵动物/海绵|Hermit crab/寄居蟹|Horseshoe crab/鲎|Scallop/扇贝|Mussel/贻贝/青口贝|Clam/蛤蜊|Pearl/珍珠|Anglerfish/鮟鱇鱼/灯笼鱼|Flying fish/飞鱼|Lionfish/狮子鱼|Sunfish/翻车鱼|Tuna/金枪鱼|Salmon/三文鱼/鲑鱼|Sardine/沙丁鱼|Sea snake/海蛇|Sea slug/海蛞蝓/海兔|Kelp forest/海带森林/海藻林|Pelican/鹈鹕",
+ "Diving & sailing": "Dive computer/潜水电脑/潜水电脑表|Regulator/呼吸调节器/呼吸器|Buoyancy vest/浮力背心/浮力调节背心/BCD|Weight belt/配重带|Dive flag/潜水旗|Dive boat/潜水船|Underwater camera/水下相机|Dive light/潜水手电|Diving bell/潜水钟|Freediving/自由潜水/自由潜|Snorkeling/浮潜|Back roll entry/背滚式入水/背滚入水|Diver OK sign/潜水OK手势/OK手势|Mast/桅杆|Catamaran/双体船|Dinghy/小艇/橡皮艇|Yacht/游艇|Dock/船坞|Porthole/舷窗|Ship cabin/船舱|Hull/船体|Knot/绳结/打结|Mooring line/缆绳|Ocean current/洋流/海流|Tide/潮汐",
+ "Snow sports": "Ski binding/滑雪固定器/固定器|Ski slope/滑雪道/雪道|Ski patrol/滑雪巡逻队|Ski instructor/滑雪教练|Ski rental/租雪具|Gondola lift/吊厢缆车/缆车吊厢|Snow cannon/造雪机|Snow groomer/压雪车|Snowshoe/雪地鞋|Snow plow turn/犁式转弯|Carving turn/刻滑|Ski race/滑雪比赛|Slalom/回转滑雪/障碍滑雪|Moguls/蘑菇道/雪包|Snow ramp/滑雪跳台|Snow fort/雪堡|Snowball fight/打雪仗|Frozen lake/冰湖/结冰的湖|Icicle/冰柱/冰锥|Ice sculpture/冰雕|Hockey stick/冰球杆|Hockey puck/冰球饼/冰球盘|Bobsled/有舵雪橇|Dog sled/狗拉雪橇|Snow shovel/雪铲",
+ "Ball games": "Basketball court/篮球场|Backboard/篮板|Layup/上篮|Jump shot/跳投|Jump ball/跳球|Bounce pass/击地传球|Crossover dribble/交叉运球/变向运球|Alley oop/空接/空中接力|Basketball shoes/篮球鞋|Soccer field/足球场|Soccer cleats/足球鞋/球鞋|Shin guards/护腿板|Goalie gloves/守门员手套|Bicycle kick/倒挂金钩|Header/头球|Throw in/界外球|Free kick/任意球|Yellow card/黄牌|Volleyball serve/排球发球/发球|Volleyball block/拦网|Volleyball dig/垫球|Beach volleyball/沙滩排球/沙排|Tennis court/网球场|Baseball glove/棒球手套|Batting helmet/击球头盔",
+ "Outdoors": "Sleeping mat/防潮垫/睡垫|Hiking pole/登山杖|Trail map/登山地图/步道地图|Headlamp/头灯|Camp stove/露营炉/野营炉|Lantern/提灯/露营灯|Folding chair/折叠椅|Picnic basket/野餐篮|Climbing harness/攀岩安全带/攀岩安全吊带|Climbing shoes/攀岩鞋|Chalk bag/粉袋/镁粉袋|Climbing hold/岩点/攀岩支点|Crash pad/抱石垫|Belay device/保护器/攀岩保护器|Rappelling/绳降/速降|Rope bridge/绳桥|Mountain peak/山峰/山顶|Water slide/水滑梯|Surf leash/脚绳/冲浪脚绳|Paddleboard/桨板/SUP|Beach towel/沙滩巾|Lifeguard/救生员|Campground/露营地|Trail mix/混合坚果|Folding table/折叠桌",
+ "Orchestra": "Chin rest/腮托|Shoulder rest/肩托|Rosin/松香|Violin bridge/琴码|Tuning peg/弦轴/琴轴|Fingerboard/指板|Violin scroll/琴头|Violin string/琴弦|Bow hair/弓毛|Violin mute/弱音器|F hole/F孔/音孔|Fine tuner/微调旋钮/微调器|Violinist/小提琴手/小提琴家|Concertmaster/乐团首席/首席小提琴|Piano pedal/钢琴踏板|Piano bench/琴凳|Pipe organ/管风琴|Bass clef/低音谱号|Music staff/五线谱/staff|Whole note/全音符|Quarter note/四分音符|Eighth note/八分音符|Sharp sign/升号|Flat sign/降号|Orchestra pit/乐池",
+ "Campus": "Engineering lab/工程实验室|Design studio/设计工作室|Machine shop/机加工车间|Campus shuttle/校园巴士/校园班车|Campus map/校园地图|Dorm key/宿舍钥匙|Lecture notes/课堂笔记|Exam paper/试卷/考卷|Pencil case/笔袋/铅笔盒|Notebook/笔记本|Binder/活页夹|Sticky note/便利贴/便签纸|Eraser/橡皮/橡皮擦|Whiteboard/白板|Projector/投影仪|School mascot/吉祥物/学校吉祥物|Campus lawn/校园草坪/大草坪|Library card/借书证|Study desk/书桌|Desk lamp/台灯|Laundry basket/洗衣篮|Office chair/办公椅|Bicycle rack/自行车架/停车架|Student club/学生社团/社团|Group project/小组项目/小组作业",
+ "Germany": "Beer garden/啤酒花园/biergarten|Gingerbread heart/姜饼心/心形姜饼|Apple strudel/苹果卷/苹果馅卷|Pork knuckle/德国猪肘/烤猪肘|Potato salad/土豆沙拉|Schnitzel/炸肉排/炸猪排|Christmas pyramid/圣诞金字塔|Nutcracker/胡桃夹子|Half timbered house/木筋房/半木结构房屋|Berlin bear/柏林熊|Berlin traffic light man/柏林红绿灯小人/ampelmann|Berlin Victory Column/柏林胜利柱|Black Forest/黑森林|Rhine castle/莱茵河城堡|Hamburg port/汉堡港|Düsseldorf TV tower/莱茵塔/莱茵电视塔|East German car/东德小汽车/trabant|German shepherd/德国牧羊犬/德牧|Oktoberfest/慕尼黑啤酒节/啤酒节|Town hall/市政厅/rathaus",
+ "Chinese food": "Hot dry noodles/热干面|Beef noodle soup/牛肉面/牛肉汤面|Knife cut noodles/刀削面|Biang biang noodles/油泼宽面/裤带面|Zhajiangmian/炸酱面|Dandan noodles/担担面|Cold skin noodles/凉皮|Rice rolls/肠粉|Lion’s head meatballs/狮子头|Braised pork belly/红烧肉|Kung pao chicken/宫保鸡丁|Twice cooked pork/回锅肉|Stinky tofu/臭豆腐|Century egg/皮蛋/松花蛋|Tomato and egg/番茄炒蛋/西红柿炒鸡蛋|Steamed bread/馒头/mantou|Red bean bun/豆沙包|Tangyuan/汤圆/元宵|Pickled vegetables/泡菜|Sugar painting/糖画|Roasted sweet potato/烤红薯/烤地瓜|Milk candy/奶糖|Crayfish/小龙虾|Steamed crab/清蒸螃蟹|Mackerel dumplings/鲅鱼水饺/鲅鱼饺子",
+ "Space": "Mercury/水星|Venus/金星|Jupiter/木星|Uranus/天王星|Neptune/海王星|Pluto/冥王星|Red giant/红巨星|Supernova/超新星|Nebula/星云|Spiral galaxy/旋涡星系/螺旋星系|Asteroid belt/小行星带|Moon crater/月球环形山/月球坑|Crescent moon/新月/月牙|Full moon/满月|Northern lights/极光/北极光/aurora|Spacewalk/太空行走/出舱活动|Moon landing/登月|Rocket launch/火箭发射|Rocket booster/助推器/火箭助推器|Launch pad/发射台|Space capsule/太空舱/返回舱|Observatory/天文台|Planetarium/天文馆|Radio telescope/射电望远镜|Wormhole/虫洞",
+ "Science": "Electron/电子|Proton/质子|Neutron/中子|Horseshoe magnet/蹄形磁铁/U形磁铁|Electric circuit/电路|Resistor/电阻/电阻器|Capacitor/电容/电容器|Inductor/电感/电感器|Diode/二极管|Transistor/晶体管|Oscilloscope/示波器|Multimeter/万用表|Electromagnet/电磁铁|Bar magnet/条形磁铁|Light dispersion/色散/光的色散|Convex lens/凸透镜|Concave mirror/凹面镜|Reflection/反射|Refraction/折射|Sine wave/正弦波|Standing wave/驻波|Seesaw/跷跷板|Double pendulum/双摆|Water wheel/水车/水轮|Free fall/自由落体|Parabola/抛物线|Coordinate axes/坐标轴|Infinity/无穷大/无限|Graduated cylinder/量筒|Periodic table/元素周期表",
+ "Tech & games": "Tablet/平板电脑/平板|Printer/打印机|Scanner/扫描仪|Desktop computer/台式电脑/台式机|Computer server/服务器|Hard drive/硬盘|Graphics card/显卡/GPU|RAM/内存条/内存|Touchpad/触控板|Mouse pad/鼠标垫|Ethernet cable/网线|Extension cord/延长线|Power strip/插线板/排插|Smart speaker/智能音箱|Wireless charging/无线充电|Selfie stick/自拍杆|QR code/二维码|Barcode/条形码|Video call/视频通话|Chat bubble/对话框/聊天气泡|Game console/游戏机|Playing cards/扑克牌/扑克|Mahjong/麻将|Checkers/西洋跳棋|Go board/围棋/围棋盘|Pinball machine/弹球机|Claw machine/抓娃娃机/娃娃机|Yo-yo/悠悠球/溜溜球|Spinning top/陀螺|Board game/桌游/棋盘游戏",
+ "Rail & roads": "Locomotive/机车/火车头|Freight train/货运列车/货运火车|Sleeper train/卧铺车/卧铺列车|Station clock/车站时钟|Monorail/单轨列车/单轨|Maglev/磁悬浮列车/磁悬浮|Railway switch/道岔|Train wheel/火车车轮|Railway sleeper/枕木/轨枕|Pantograph/受电弓|Railway bridge/铁路桥|Ticket gate/闸机/检票口|Ticket machine/售票机|Subway map/地铁线路图/地铁图|Bus lane/公交专用道|Guardrail/护栏|Streetlight/路灯|Overpass/立交桥/高架桥|Toll booth/收费站/收费亭|Car wash/洗车场|Parking meter/停车计时器/咪表|Windshield wiper/雨刷/雨刮器|Rearview mirror/后视镜|Car key/车钥匙|License plate/车牌/车牌号|Tow hook/拖车钩|Car horn/汽车喇叭|Convertible/敞篷车|Race car/赛车|School crossing/学校过街标志",
+ "Gym & fitness": "Weight plate/杠铃片|Squat rack/深蹲架|Pull up bar/单杠/引体向上杆|Parallel bars/双杠|Rowing machine/划船机|Elliptical/椭圆机|Stair climber/爬楼机|Leg press/腿举/腿举机|Cable machine/龙门架/绳索训练器|Exercise ball/瑜伽球/健身球|Foam roller/泡沫轴|Lifting belt/举重腰带/健身腰带|Gym bag/健身包|Sweatband/吸汗带/运动头带|Knee pad/护膝|Wrist wrap/护腕|Locker/储物柜/更衣柜|Weighing scale/体重秤|Bicep curl/二头弯举/弯举|Shoulder press/肩推/推肩|Lunge/弓步/弓箭步|Burpee/波比跳|Mountain climbers/登山跑|Box jump/跳箱|Hand grip/握力器"
+};
+for(const [pack,words] of Object.entries(moreWords))lists[pack]+='|'+words;
 const topics=Object.keys(lists),normalize=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s\p{P}]/gu,'');
 const label=w=>w.split('/').slice(0,2).join(' · ');
 const makeCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),n=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[n%32]).join('');
@@ -397,11 +426,11 @@ for(let [topic,pack] of Object.entries(lists))for(let word of pack.split('|')){
 }
 function cleanWord(w){return String(w).slice(0,45).split('/').map(x=>x.trim()).filter(x=>normalize(x)).join('/')}
 const dictionaryWord=w=>aliases(w).map(a=>wordsByAlias.get(a)).find(Boolean);
-const drawingFor=w=>sketches[(dictionaryWord(w)||'').split('/')[0]];
+const referenceFor=w=>sketches[(dictionaryWord(w)||'').split('/')[0]];
 const storageKey='doodle-duo.seen.v2';
 let seenWords=new Set(),saved=true;
 function loadHistory(){
- try{let raw=localStorage.getItem(storageKey);if(raw)seenWords=new Set(JSON.parse(raw))}catch{saved=false}
+ try{let raw=localStorage.getItem(storageKey);if(raw)seenWords=new Set(JSON.parse(raw).map(key=>wordsByAlias.get(normalize(key))?.split('/')[0].toLowerCase()||key))}catch{saved=false}
 }
 function saveHistory(){try{localStorage.setItem(storageKey,JSON.stringify([...seenWords]))}catch{saved=false}}
 function keysFor(w){return [...new Set(aliases(w).map(a=>wordsByAlias.get(a)?.split('/')[0].toLowerCase()||a))]}
@@ -424,7 +453,7 @@ function botIcon(i){
  return '<div class="avatar" style="background:#f1f7ff">'+svg('<path d="M50 28V15"/><circle fill="'+c+'" cx="50" cy="12" r="6"/><rect fill="'+c+'" x="6" y="42" width="88" height="23" rx="8"/><rect fill="'+c+'" x="14" y="25" width="72" height="57" rx="16"/><rect fill="#fff" x="23" y="36" width="54" height="34" rx="13"/><path stroke-width="5" d="M35 48v5M65 48v5M44 57q6 7 12 0"/>')+'</div>'
 }
 const bots=()=>state.players.filter(p=>p.bot);
-const botArtist=()=>!!player(state.artist)?.bot;
+const humans=()=>state.players.filter(p=>!p.bot);
 function changeBots(delta){
  if(!host||state.phase!=='lobby'||solo)return;
  let n=bots().length;
@@ -433,26 +462,18 @@ function changeBots(delta){
  beep(510+n*65);sync()
 }
 function planInfo(){
- const list=fresh(),total=list.length,needed=solo?1:state.players.filter(p=>!p.bot).length*state.rounds;
- const capacity=solo?0:Math.min(list.filter(drawingFor).length,Math.max(0,total-needed),bots().length*state.rounds);
- return {total,needed,capacity}
+ return {total:fresh().length,needed:solo?1:humans().length*state.rounds}
 }
-let roundsAt=[],botPlan=[],reserved=new Set(),botRun=null;
+let roundsAt=[],botRun=null;
 function planTurns(){
- const choices=fresh().filter(drawingFor),{capacity}=planInfo();
- let left=capacity;
- roster=[];roundsAt=[];botPlan=[];reserved.clear();
- for(let r=1;r<=state.rounds;r++)for(let p of state.players){
- let w='';
- if(p.bot){
- if(!left)continue;
- w=choices.splice(rand(choices.length),1)[0];left--;keysFor(w).forEach(a=>reserved.add(a))
- }
- roster.push(p.id);roundsAt.push(r);botPlan.push(w)
+ const artists=humans().map(p=>p.id);
+ roster=[];roundsAt=[];
+ for(let r=1;r<=state.rounds;r++)for(let id of artists){
+  roster.push(id);roundsAt.push(r)
  }
 }
 function optionsForArtist(){
- let available=fresh().filter(w=>!contains(w,reserved));
+ let available=fresh();
  let keep=solo?0:roster.slice(turnIndex+1).filter(id=>player(id)&&!player(id).bot).length;
  let offered=[];
  while(offered.length<3&&available.length>keep)offered.push(available.splice(rand(available.length),1)[0]);
@@ -465,7 +486,7 @@ function resetHistory(){
  popup('Reset word history?','<p>Previously shown words can appear again in games you host in this browser.</p><button class="pink" id="resetConfirm">Reset history</button>');
  $('resetConfirm').onclick=()=>{modal.close();seenWords.clear();saveHistory();sync()}
 }
-// Sample the original pen paths at a constant distance for gradual drawing.
+// Reference outlines are used privately for shape matching. Only human strokes reach the board.
 const penCache=new Map();
 function linesOf(pathData){
  if(penCache.has(pathData))return penCache.get(pathData);
@@ -479,25 +500,17 @@ function linesOf(pathData){
  penCache.set(pathData,lines);return lines
 }
 function startBots(){
- botRun=null;if(solo||!bots().length)return;
- let drawing=botArtist(),lines=drawing?linesOf(drawingFor(secret)):[],steps=lines.reduce((n,l)=>n+l.length/2+3,0);
- let guessers=bots().filter(p=>p.id!==state.artist),hasHumans=state.players.some(p=>!p.bot&&p.id!==state.artist);
- let category=topicOf.get(dictionaryWord(secret)),wrong=(category?lists[category].split('|'):pool()).filter(w=>!keysFor(w).some(k=>keysFor(secret).includes(k)));
- let factor=[1.35,1,.7][state.pace??1];
- botRun={start:Date.now(),lines,steps,drawTime:Math.min(state.secs*500,Math.round((9400+steps*13)*factor)),guessers,wrong,
- firstInk:0,asked:new Set(),last:-1,progress:0,next:3900*factor,delay:Math.min(state.secs*800,(hasHumans?27000:14500)*factor+rand(1900)),hasHumans,factor,ink:0}
+ botRun=null;
+ const guessers=bots();
+ if(solo||!guessers.length)return;
+ const category=topicOf.get(dictionaryWord(secret));
+ const excluded=new Set(keysFor(secret));
+ const wrong=(category?lists[category].split('|'):pool()).map(cleanWord).filter(w=>w&&!contains(w,excluded));
+ const factor=[1.35,1,.7][state.pace??1];
+ const delay=Math.min(state.secs*800,(humans().length>1?27000:14500)*factor+rand(1900));
+ botRun={guessers,wrong,firstInk:0,asked:new Set(),last:-1,next:3900*factor,delay,factor,ink:0}
 }
-function advanceArt(run,elapsed){
- if(run.progress===run.steps)return;
- let count=Math.min(run.steps,Math.floor(elapsed*run.steps/run.drawTime));
- if(count<=run.progress)return;run.progress=count;let frame=[];
- for(let l of run.lines){
- if(count<=0)break;
- let k=Math.min(l.length,2+2*count);frame.push(l.slice(0,k));count-=l.length/2+3
- }
- board=frame;changed();redraw()
-}
-// Simulated opponents use accumulated ink, topic, time and a coarse shape comparison.
+// Guesses are simulated using drawing progress, elapsed time, topic and shape.
 function shape(lines){
  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity,dist=0;
  for(let l of lines){if(l[0]<0)continue;
@@ -515,14 +528,12 @@ function shape(lines){
  return {cells,dist}
 }
 function similarity(a,w){
- let path=drawingFor(w);if(!path)return .2;
+ let path=referenceFor(w);if(!path)return .2;
  let b=shape(linesOf(path)).cells,hit=0;for(let x of a)if(b.has(x))hit++;
  return 2*hit/(a.size+b.size||1)
 }
 function botTick(now){
  let r=botRun;if(!r||state.phase!=='draw'||now>=state.end)return;
- let elapsed=now-r.start;
- if(r.lines.length)advanceArt(r,elapsed);
  if(!r.guessers.length)return;
  if(r.last!==boardRev){
  r.last=boardRev;let s=shape(board);r.ink=s.dist;r.cells=s.cells;
@@ -533,7 +544,6 @@ function botTick(now){
  let agent=r.guessers[r.asked.size%r.guessers.length];
  let age=now-r.firstInk,match=similarity(r.cells,secret);
  let solveAt=r.delay*(1.12-.43*match)+(r.ink<450?2700:0);
- if(r.lines.length)solveAt=Math.max(solveAt,r.drawTime+4000);
  if(age>=solveAt){
  let word=pick(secret.split('/').slice(0,2));guess(agent.id,word);return
  }
@@ -558,7 +568,7 @@ function header(){
 function statusLine(){if(!$('network'))return;$('network').textContent=solo?'Practice':(!links?Date.now()-joinedAt>9000?'Reconnecting…':'Connecting…':!host&&Date.now()-lastSync>9000?'Finding host…':room)}
 async function enter(isHost,code,practice){
 let version=++epoch;lastBeat=0;lastBoard=0;host=isHost;room=code;solo=practice;me={id:makeCode(),name:nickname,av,score:0};master=host?me.id:'';seenAt={};screen='';board=[];boardRev=0;rev=0;joinedAt=Date.now();lastSync=0;secret='';options=[];
-botRun=null;reserved.clear();state={pace:1,phase:host?'lobby':'joining',players:host?[me]:[],topics:[],secs:60,rounds:3,customCount:0,turn:0,artist:'',messages:[],end:0};custom='';
+botRun=null;state={pace:1,phase:host?'lobby':'joining',players:host?[me]:[],topics:[],secs:60,rounds:3,customCount:0,turn:0,artist:'',messages:[],end:0};custom='';
 if(host)state.counts=planInfo();header();render();interval=setInterval(tick,250);
 if(!solo)try{
 let socket=await transport(code,receive,n=>{if(epoch!==version)return;links=n;statusLine();if(n){if(host)sync();else hello()}updateLobby()});if(epoch!==version)socket.close();else net=socket
@@ -567,13 +577,13 @@ let socket=await transport(code,receive,n=>{if(epoch!==version)return;links=n;st
 function hello(){emit('hello',{name:me.name,av:me.av,rev,turn:state.turn,boardRev})}
 function sync(){
  if(!host)return;
- if(state.phase==='lobby')state.counts=planInfo();rev++;emit('state',{rev,data:state,remaining:state.end-Date.now(),options:state.phase==='pick'&&!mine()&&!botArtist()?options:[],word:state.phase==='draw'&&!mine()&&!botArtist()?secret:''});
+ if(state.phase==='lobby')state.counts=planInfo();rev++;emit('state',{rev,data:state,remaining:state.end-Date.now(),options:state.phase==='pick'&&!mine()?options:[],word:state.phase==='draw'&&!mine()?secret:''});
  render()
 }
 function paintSync(){emit('board',{turn:state.turn,boardRev,board});dirty=false}
 function receive(m){
  if(!state||m.id===me.id||!codeRE.test(m.id))return;
- if(m.type==='board'&&(m.id===state.artist||(!host&&m.id===master&&botArtist()))&&m.turn===state.turn&&m.boardRev>boardRev&&Array.isArray(m.board)){
+ if(m.type==='board'&&m.id===state.artist&&m.turn===state.turn&&m.boardRev>boardRev&&Array.isArray(m.board)){
  board=m.board;boardRev=m.boardRev;redraw();return}
  if(m.type==='invalid'&&m.to===me.id){toast(m.reason);return}
  if(host){
@@ -583,7 +593,7 @@ function receive(m){
  if(state.phase!=='lobby'||state.players.length>=8){emit('reject',{to:m.id,reason:state.phase!=='lobby'?'Game already started. Join in the next lobby.':'Room is full.'});return}
  state.players.push({id:m.id,name:String(m.name).slice(0,18),av:Number.isInteger(m.av)&&avatars[m.av]?m.av:0,score:0});beep(730);sync()
  }else if(m.rev!==rev)sync();
- if((mine()||botArtist())&&state.phase==='draw'&&m.boardRev<boardRev)paintSync();
+ if(mine()&&state.phase==='draw'&&m.boardRev<boardRev)paintSync();
  return}
  if(!player(m.id))return;
  seenAt[m.id]=Date.now();
@@ -620,7 +630,7 @@ function tick(){
  }else{hello();if(now-(lastSync||joinedAt)>30000){shutdown();toast('Room unavailable. Check the code and host connection.');return}}
  }
  if(host&&!solo&&state.phase==='draw')botTick(now);
- if(!solo&&(mine()||(host&&botArtist()))&&state.phase==='draw'&&boardRev&&(dirty||now-lastBoard>3300)){lastBoard=now;paintSync()}
+ if(!solo&&mine()&&state.phase==='draw'&&boardRev&&(dirty||now-lastBoard>3300)){lastBoard=now;paintSync()}
  if($('finding')&&now-joinedAt>7500)$('finding').textContent=links?'Waiting for the host. Check the code and make sure the host tab is open.':'Can’t reach the game relays. Try another network or practice solo.';
  if($('connectionNote')&&!links&&now-joinedAt>9000&&!solo)$('connectionNote').textContent='Offline for now. You can still play with bots.';
  if(!state.end)return;
@@ -629,7 +639,7 @@ function tick(){
  if(host&&left<=0){if(state.phase==='pick')choose(pick(options));else if(state.phase==='draw')reveal('Time’s up!');else if(state.phase==='reveal')nextTurn()}
 }
 function lobby(){
- botRun=null;reserved.clear();state.phase='lobby';state.artist='';state.end=0;state.players.forEach(p=>p.score=0);state.messages=[];sync()
+ botRun=null;state.phase='lobby';state.artist='';state.end=0;state.players.forEach(p=>p.score=0);state.messages=[];sync()
 }
 function pool(){
  let cats=state.topics.length?state.topics:topics;
@@ -643,14 +653,10 @@ function start(){
 }
 function nextTurn(){
  botRun=null;
- do{turnIndex++}while(turnIndex<roster.length&&!player(roster[turnIndex]));
+ do{turnIndex++}while(turnIndex<roster.length&&(!player(roster[turnIndex])||player(roster[turnIndex]).bot));
  state.end=0;
  if(turnIndex>=roster.length&&!solo){state.phase='final';state.artist='';sync();return}
  state.artist=solo?me.id:roster[turnIndex];state.turn++;state.round=solo?turnIndex+1:roundsAt[turnIndex];state.phase='pick';state.messages=[];state.answer='';secret='';board=[];boardRev=0;dirty=false;
- if(botArtist()){
-  const word=botPlan[turnIndex];if(!word||contains(word,seenWords))return outOfWords();
-  options=[word];keysFor(word).forEach(a=>reserved.delete(a));choose(word);return
- }
  options=optionsForArtist();if(!options.length)return outOfWords();
  remember(options);state.end=solo?0:Date.now()+20000;sync()
 }
@@ -658,13 +664,13 @@ function choose(word){
  if(state.phase!=='pick'||typeof word!=='string')return;
  word=cleanWord(word);
  let own=!options.includes(word);
- if(!word||(own&&(contains(word,seenWords)||contains(word,reserved)))){
+ if(!word||(own&&contains(word,seenWords))){
  let reason='That word is taken. Try another one.';
  if(mine())toast(reason);else emit('invalid',{to:state.artist,reason});return
  }
  if(own){
  let unavailable=new Set(keysFor(word)),future=roster.slice(turnIndex+1).filter(id=>player(id)&&!player(id).bot).length;
- if(!solo&&fresh().filter(w=>!contains(w,reserved)&&!contains(w,unavailable)).length<future){
+ if(!solo&&fresh().filter(w=>!contains(w,unavailable)).length<future){
  let reason='Reserved for a later turn. Choose another word.';if(mine())toast(reason);else emit('invalid',{to:state.artist,reason});return
  }}
  secret=word;remember([secret]);state.phase='draw';state.end=solo?0:Date.now()+state.secs*1000;
@@ -700,7 +706,7 @@ function render(){
  }
 }
 function setup(){
- let botBox='<div class="stack botbox sep"><div class="bar"><h3>Bot players</h3><div class="row"><button class="round" id="fewer" aria-label="Remove bot">−</button><span id="amount">0</span><button class="round mint" id="more" aria-label="Add bot">+</button></div></div><div id="speedBox"><label class="small">Bot speed</label><div id="speed" class="choices"></div></div><p class="small" id="botNote"></p></div>';
+ let botBox='<div class="stack botbox sep"><div class="bar"><h3>Bot guessers</h3><div class="row"><button class="round" id="fewer" aria-label="Remove bot">−</button><span id="amount">0</span><button class="round mint" id="more" aria-label="Add bot">+</button></div></div><div id="speedBox"><label class="small">Bot speed</label><div id="speed" class="choices"></div></div><p class="small" id="botNote"></p></div>';
  app.innerHTML='<div class="shell">'+(solo?'':'<section class="sheet invite"><div><div class="small">Room code</div><div class="roomcode">'+room.slice(0,5)+' '+room.slice(5)+'</div></div><div class="row"><button id="copy">'+icon('copy')+'Copy code</button>'+(location.protocol==='https:'?'<button class="mint" id="share">'+icon('join')+'Invite</button>':'')+'</div></section>')+'<div class="'+(solo?'soloSetup':'cols')+'">'+(solo?'':'<section class="sheet stack roster"><h2 id="count">Players</h2><div class="players" id="players"></div>'+botBox+'<p class="small" id="connectionNote"></p></section>')+'<section class="sheet settings stack"><div class="bar"><h2>'+(solo?'Practice solo':'Choose topics')+'</h2><span class="fresh" id="remaining"></span></div><div><div class="choices" id="topics"></div><textarea id="custom" rows="3" placeholder="Separate words with commas, e.g. violin/小提琴, ski trip, 火锅" maxlength="2500" hidden></textarea></div>'+(solo?'':'<div class="timing"><div><label>Time to draw</label><div id="seconds" class="choices"></div></div><div><label>Rounds</label><div id="rounds" class="choices"></div></div></div>')+'<div class="bar"><span class="small" id="wordNote"></span>'+(host?'<button class="link" id="resetWords">Reset history</button>':'')+'</div>'+(host?'<button class="big yellow" id="start">'+(solo?'Let’s draw':'Start game')+'</button>':'<p>Waiting for the host to start…</p>')+'</section></div></div>';
  if(!solo){
  $('copy').onclick=()=>copy(room);
@@ -734,7 +740,7 @@ function updateLobby(){
  $('connectionNote').textContent=!links?'Connecting to game relays…':host?'Share the code with friends and keep this tab open.':'You’re in! The host chooses the settings.';
  $('amount').textContent=n;$('more').disabled=!host||n>=3||state.players.length>=8;$('fewer').disabled=!host||n===0;
  $('speedBox').hidden=!n;
- $('botNote').textContent=!n?'Add up to 3 bots to draw and guess with you.':info.capacity===0?'Bots guess only. Add a pack with fresh bot sketches for drawing turns.':info.capacity<n*state.rounds?'Bots will draw '+info.capacity+' time(s) and guess on the other turns.':'Bots sketch and make simulated guesses. People get a head start.';
+ $('botNote').textContent=!n?'Add up to 3 bots to guess your drawings.':'Bots only guess. '+(humans().length>1?'Each person draws once per round.':'You draw every round. Invite friends to take turns.');
  chooser('speed',[0,1,2],v=>state.pace===v,v=>state.pace=v,v=>['Chill','Normal','Fast'][v]);
  chooser('seconds',[45,60,90,120],v=>state.secs===v,v=>state.secs=v,v=>v+'s');
  chooser('rounds',[1,2,3,5],v=>state.rounds===v,v=>state.rounds=v)
@@ -747,7 +753,7 @@ function game(){
  current=null;let art=mine(),draw=state.phase==='draw',select=state.phase==='pick',p=player(state.artist),artist=p?esc(p.name):'Artist',canDraw=art&&draw;
  let title=select?art?'Your turn!':artist+' is choosing…':draw?art?'Draw '+esc(label(secret)):esc(state.clue):esc(state.answer);
  let wait=select?(art?'<h2>Pick a word</h2><div class="choices" id="words">'+options.map(w=>'<button class="yellow">'+esc(label(w))+'</button>').join('')+'</div><div class="row"><button id="random">'+icon('dice')+'Random</button><button id="write">Write my own</button></div>':'<div class="carousel">'+avatar(p?.av)+'</div><h2>'+artist+' is picking a word…</h2>'):'';
- app.innerHTML='<div class="game"><div class="gamegrid"><div class="desk"><div class="bar sheet topline"><div><span class="small">'+(solo?'Practice':('Round '+state.round+' of '+state.rounds))+(draw&&!art?' · '+artist+' is drawing':'')+'</span><div id="hint">'+title+'</div></div>'+(state.end?'<span id="clock" class="row">'+icon('clock')+'<b id="time">'+Math.max(0,Math.ceil((state.end-Date.now())/1000))+'s</b></span>':'')+'</div><div class="stage"><canvas id="canvas" width="1240" height="800" aria-label="Drawing board"></canvas>'+(select?'<div class="cover" id="cover">'+wait+'</div>':'')+'</div>'+(canDraw?'<div class="row toolbar" id="tools"></div>':'')+(!draw&&!select?'<h2 class="center win">'+esc(state.result)+'</h2>':'')+'<div class="bar">'+(select?'':'<button id="save">'+icon('download')+'Save drawing</button>')+(canDraw||host&&draw&&botArtist()?'<button id="skip">'+(solo?'Next word':'Skip')+'</button>':'')+'</div></div><aside class="sheet side">'+(solo?'<h2>Sketchbook</h2><p>Try a prompt or draw anything you like. There’s no timer in practice.</p><button id="change">Change topics</button>':'<h3>Players</h3><div class="players" id="players"></div><h3 class="sep">Guesses</h3><div class="messages" aria-live="polite" id="messages"></div>'+(draw&&!art?'<form class="row" id="guess"><input id="answer" placeholder="Guess / 猜一猜" maxlength="60" autocomplete="off" aria-label="Your guess"><button class="yellow">Send</button></form>':'<p class="small">'+(draw?'You’re drawing!':select?'Guess in English or Chinese.':'Next up in a few seconds…')+'</p>'))+'</aside></div></div>';
+ app.innerHTML='<div class="game"><div class="gamegrid"><div class="desk"><div class="bar sheet topline"><div><span class="small">'+(solo?'Practice':('Round '+state.round+' of '+state.rounds))+(draw&&!art?' · '+artist+' is drawing':'')+'</span><div id="hint">'+title+'</div></div>'+(state.end?'<span id="clock" class="row">'+icon('clock')+'<b id="time">'+Math.max(0,Math.ceil((state.end-Date.now())/1000))+'s</b></span>':'')+'</div><div class="stage"><canvas id="canvas" width="1240" height="800" aria-label="Drawing board"></canvas>'+(select?'<div class="cover" id="cover">'+wait+'</div>':'')+'</div>'+(canDraw?'<div class="row toolbar" id="tools"></div>':'')+(!draw&&!select?'<h2 class="center win">'+esc(state.result)+'</h2>':'')+'<div class="bar">'+(select?'':'<button id="save">'+icon('download')+'Save drawing</button>')+(canDraw?'<button id="skip">'+(solo?'Next word':'Skip')+'</button>':'')+'</div></div><aside class="sheet side">'+(solo?'<h2>Sketchbook</h2><p>Try a prompt or draw anything you like. There’s no timer in practice.</p><button id="change">Change topics</button>':'<h3>Players</h3><div class="players" id="players"></div><h3 class="sep">Guesses</h3><div class="messages" aria-live="polite" id="messages"></div>'+(draw&&!art?'<form class="row" id="guess"><input id="answer" placeholder="Guess / 猜一猜" maxlength="60" autocomplete="off" aria-label="Your guess"><button class="yellow">Send</button></form>':'<p class="small">'+(draw?'You’re drawing!':select?'Guess in English or Chinese.':'Next up in a few seconds…')+'</p>'))+'</aside></div></div>';
  if(select&&art){
  let send=w=>host?choose(w):emit('choose',{turn:state.turn,word:w});
  Array.from($('words').children).forEach((b,i)=>b.onclick=()=>send(options[i]));
